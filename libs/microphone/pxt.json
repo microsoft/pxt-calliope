@@ -10,7 +10,12 @@
         "enums.d.ts",
         "shims.d.ts",
         "targetoverrides.ts",
-        "_locales/de/microphone-strings.json"
+        "_locales/de/microphone-jsdoc-strings.json",
+        "_locales/de/microphone-strings.json",
+        "_locales/es/microphone-jsdoc-strings.json",
+        "_locales/es/microphone-strings.json",
+        "_locales/fr/microphone-jsdoc-strings.json",
+        "_locales/fr/microphone-strings.json"
     ],
     "dependencies": {
         "core": "file:../core"

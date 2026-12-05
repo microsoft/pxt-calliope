@@ -1,0 +1,15 @@
+{
+  "DetectedSound.Loud|block": "bruyant",
+  "DetectedSound.Quiet|block": "silencieux",
+  "SoundThreshold.Loud|block": "bruyant",
+  "SoundThreshold.Quiet|block": "silencieux",
+  "input.onSound|block": "lorsque le son %sound est detecté",
+  "input.setSoundThreshold|block": "définit le seuil du son %sound à %value",
+  "input.setSoundThreshold|param|threshold|label": "seuil",
+  "input.soundLevel|block": "niveau sonore",
+  "input|block": "entrée",
+  "{id:category}Input": "Entrée",
+  "{id:group}Configuration": "Configuration",
+  "{id:group}Events": "Événements",
+  "{id:group}Sensors": "Capteurs"
+}

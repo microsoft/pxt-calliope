@@ -1,0 +1,6 @@
+{
+  "input": "Événements et données provenant des capteurs",
+  "input.onSound": "Enregistre un événement qui s'exécute lorsqu'un son est détecté",
+  "input.setSoundThreshold": "Définit le seuil pour un type de son.",
+  "input.soundLevel": "Lit l'intensité du son via le microphone, de 0 (silencieux) à 255 (bruyant)"
+}

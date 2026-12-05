@@ -1,0 +1,6 @@
+{
+  "radio": "Comunicar datos usando paquetes de radio",
+  "radio.onReceivedMessage": "Registra el código a ejecutar para un mensaje en particular",
+  "radio.onReceivedMessage|param|msg": "@param handler ",
+  "radio.sendMessage": "Transmite un mensaje por radio"
+}

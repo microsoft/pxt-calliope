@@ -1,0 +1,14 @@
+{
+  "servos.Servo.maxAngle": "Obtient l'angle maximum du servomoteur",
+  "servos.Servo.minAngle": "Obtient l'angle minimum du servomoteur",
+  "servos.Servo.run": "Régle la puissance sur un servomoteur à rotation continue",
+  "servos.Servo.run|param|speed": "La puissance appliquée au moteur de -100% à 100%",
+  "servos.Servo.setAngle": "Règle l'angle du servomoteur",
+  "servos.Servo.setPulse": "Régler la largeur de l'impulsion du servomoteur en microsecondes",
+  "servos.Servo.setPulse|param|micros": "la largeur de l'impulsion en microsecondes",
+  "servos.Servo.setRange": "Définir la plage des angles de rotation du servomoteur entre 0 et 180",
+  "servos.Servo.setRange|param|maxAngle": "l’angle maximum de 90 à 180",
+  "servos.Servo.setRange|param|minAngle": "l'angle minimum de 0 à 90",
+  "servos.Servo.setStopOnNeutral": "Définit un mode d'arrêt du servomoteur pour qu'il s'arrête lorsque l'angle de rotation est en position neutre, à 90 degrés.",
+  "servos.Servo.stop": "Arrêter d'envoyer des commandes au servomoteur pour que sa rotation s'arrête à la position actuelle."
+}

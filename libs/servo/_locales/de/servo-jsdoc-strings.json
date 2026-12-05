@@ -1,0 +1,14 @@
+{
+  "servos.Servo.maxAngle": "Ruft den maximalen Winkel für den Servo ab",
+  "servos.Servo.minAngle": "Ruft den Minimalwinkel für den Servo ab",
+  "servos.Servo.run": "Setzt die Geschwindigkeit bei einem 360°-Servo",
+  "servos.Servo.run|param|speed": "die Geschwindigkeit eines 360°-Servo von -100% bis 100%",
+  "servos.Servo.setAngle": "Setzt den Servo-Winkel",
+  "servos.Servo.setPulse": "Setze die Puls-Weite eines Servos in Mikrosekunden",
+  "servos.Servo.setPulse|param|micros": "die Weite des Pulses in Mikrosekunden",
+  "servos.Servo.setRange": "Setzt die möglichen Drehwinkel für den Servo zwischen 0 und 180",
+  "servos.Servo.setRange|param|maxAngle": "der maximale Winkel von 90 bis 180",
+  "servos.Servo.setRange|param|minAngle": "der minimale Winkel von 0 bis 90",
+  "servos.Servo.setStopOnNeutral": "Setzt einen Haltemodus, sodass er stoppt, wenn der Drehwinkel in der neutralen Position von 90 Grad ist.",
+  "servos.Servo.stop": "Beendet das Senden von Befehlen an den Servo, sodass seine Drehung an der aktuellen Position stoppt."
+}

@@ -9,7 +9,13 @@
     "files": [
         "recording.ts",
         "recording.cpp",
-        "shims.d.ts"
+        "shims.d.ts",
+        "_locales/de/audio-recording-jsdoc-strings.json",
+        "_locales/de/audio-recording-strings.json",
+        "_locales/es/audio-recording-jsdoc-strings.json",
+        "_locales/es/audio-recording-strings.json",
+        "_locales/fr/audio-recording-jsdoc-strings.json",
+        "_locales/fr/audio-recording-strings.json"
     ],
     "public": true
 }

@@ -1,0 +1,8 @@
+{
+  "bitmap|block": "bitmap",
+  "helpers|block": "utilitaires",
+  "{id:category}Bitmap": "Bitmap",
+  "{id:category}Helpers": "Assistants",
+  "{id:category}ScreenBitmap": "ScreenBitmap",
+  "{id:category}_helpers_workaround": "_helpers_workaround"
+}

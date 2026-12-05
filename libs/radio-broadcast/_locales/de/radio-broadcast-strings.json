@@ -1,0 +1,9 @@
+{
+  "radio.onReceivedMessage|block": "wenn Nachricht $msg über Funk empfangen",
+  "radio.onReceivedMessage|param|msg|label": "Nachricht",
+  "radio.sendMessage|block": "Nachricht $msg über Funk senden",
+  "radio.sendMessage|param|msg|label": "Nachricht",
+  "radio|block": "Funk",
+  "{id:category}Radio": "Funk",
+  "{id:group}Broadcast": "Übertragung"
+}

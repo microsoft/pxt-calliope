@@ -7,7 +7,13 @@
         "README.md",
         "servo.ts",
         "ns.ts",
-        "targetoverrides.ts"
+        "targetoverrides.ts",
+        "_locales/de/servo-jsdoc-strings.json",
+        "_locales/de/servo-strings.json",
+        "_locales/es/servo-jsdoc-strings.json",
+        "_locales/es/servo-strings.json",
+        "_locales/fr/servo-jsdoc-strings.json",
+        "_locales/fr/servo-strings.json"
     ],
     "public": true,
     "dependencies": {

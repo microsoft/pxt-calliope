@@ -1,0 +1,6 @@
+{
+  "radio": "Daten mithilfe von Funk-Paketen übertragen",
+  "radio.onReceivedMessage": "Registriert Code, der für eine bestimmte Nachricht ausgeführt werden soll",
+  "radio.onReceivedMessage|param|msg": "@param Handler ",
+  "radio.sendMessage": "Sendet eine Nachricht über Funk"
+}

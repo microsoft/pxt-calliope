@@ -3,7 +3,13 @@
     "description": "Data logging to flash memory. Calliope mini 3 only.",
     "icon": "./static/packages/datalogger/icon.png",
     "files": [
-        "datalogger.ts"
+        "datalogger.ts",
+        "_locales/de/datalogger-jsdoc-strings.json",
+        "_locales/de/datalogger-strings.json",
+        "_locales/es/datalogger-jsdoc-strings.json",
+        "_locales/es/datalogger-strings.json",
+        "_locales/fr/datalogger-jsdoc-strings.json",
+        "_locales/fr/datalogger-strings.json"
     ],
     "public": true,
     "disablesVariants": [

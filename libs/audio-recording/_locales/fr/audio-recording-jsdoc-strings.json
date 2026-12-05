@@ -1,0 +1,20 @@
+{
+  "record": "Fonctions pour utiliser le microphone et le haut-parleur intégrés de la v2.",
+  "record.audioDuration": "Obtenir la durée de l'extrait audio enregistré",
+  "record.audioIsPlaying": "Savoir si la lecture est active",
+  "record.audioIsRecording": "Savoir si le microphone écoute",
+  "record.audioIsStopped": "Savoir si la carte enregistre ou lit",
+  "record.audioStatus": "Tester ce que fait l'audio",
+  "record.erase": "Vider le tampon",
+  "record.play": "Lire l'extrait audio enregistré dans le tampon",
+  "record.playAudio": "Lire l'audio enregistré",
+  "record.record": "Enregistrer un extrait audio",
+  "record.setBothSamples": "Définir la fréquence d'échantillonnage pour l'entrée et la sortie",
+  "record.setInputSampleRate": "Modifier la fréquence d'échantillonnage du canal répartiteur (entrée audio)",
+  "record.setMicGain": "Modifier la sensibilité du microphone. Cela modifie la qualité de l'enregistrement !",
+  "record.setMicrophoneGain": "Définir la sensibilité de l'entrée du microphone",
+  "record.setOutputSampleRate": "Modifier la fréquence d'échantillonnage du canal mélangeur (sortie audio)",
+  "record.setSampleRate": "Définir la fréquence d'échantillonnage pour l'enregistrement, la lecture ou les deux (par défaut)\n* @param hz La fréquence d'échantillonnage, en Hz",
+  "record.startRecording": "Enregistrer un extrait audio de 3 secondes maximum",
+  "record.stop": "Arrêter l'enregistrement"
+}

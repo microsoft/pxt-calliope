@@ -5,7 +5,11 @@
   "SoundThreshold.Quiet|block": "leise",
   "input.onSound|block": "wenn %sound Geräusch",
   "input.setSoundThreshold|block": "setze Schwellwert für %sound auf %value",
+  "input.setSoundThreshold|param|threshold|label": "Schwellwert",
   "input.soundLevel|block": "Lautstärke",
   "input|block": "Eingabe",
-  "{id:category}Input": "Eingabe"
+  "{id:category}Input": "Eingabe",
+  "{id:group}Configuration": "Konfiguration",
+  "{id:group}Events": "Ereignisse",
+  "{id:group}Sensors": "Sensoren"
 }

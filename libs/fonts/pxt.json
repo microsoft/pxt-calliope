@@ -2,7 +2,13 @@
     "name": "fonts",
     "description": "Fonts for displays (V2 only).",
     "files": [
-        "font12.jres"
+        "font12.jres",
+        "_locales/de/fonts-jsdoc-strings.json",
+        "_locales/de/fonts-strings.json",
+        "_locales/es/fonts-jsdoc-strings.json",
+        "_locales/es/fonts-strings.json",
+        "_locales/fr/fonts-jsdoc-strings.json",
+        "_locales/fr/fonts-strings.json"
     ],
     "public": true,
     "hidden": true,

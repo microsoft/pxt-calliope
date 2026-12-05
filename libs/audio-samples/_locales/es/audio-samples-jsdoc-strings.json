@@ -1,0 +1,6 @@
+{
+  "samples.disable": "Desactiva el audio",
+  "samples.enable": "Activa el audio",
+  "samples.playAsync": "Reproduce una muestra",
+  "samples.setSampleRate": "Establece la frecuencia de muestreo"
+}

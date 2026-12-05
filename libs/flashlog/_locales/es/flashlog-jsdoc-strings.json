@@ -1,0 +1,15 @@
+{
+  "flashlog": "Almacenando datos estructurados en flash.",
+  "flashlog.beginRow": "Crea una nueva fila en el registro, lista para ser rellenada por logData()",
+  "flashlog.clear": "Reinicia todos los datos almacenados en el almacenamiento persistente.",
+  "flashlog.endRow": "Completa una fila en el registro, y empuja al almacenamiento persistente.",
+  "flashlog.getNumberOfRows": "Número de filas utilizadas actualmente por el datalogger, empieza a contar en fromRowIndex\nTrata la cabecera como la primera fila\n@returns header + rows",
+  "flashlog.getNumberOfRows|param|fromRowIndex": "Índice de inicio basado en 0: Valor predeterminado de 0",
+  "flashlog.getRows": "Obtiene todas las filas separadas por una nueva línea y cada columna separada por una coma.\nEmpezando por el índice 0 deRowIndex y contando hasta nRows.\n\n\n@returns Cadena donde las nuevas líneas representan filas y las comas columnas",
+  "flashlog.getRows|param|fromRowIndex": "Índice de inicio basado en 0",
+  "flashlog.getRows|param|nRows": "recuento inclusivo de fromRowIndex",
+  "flashlog.logData": "Rellena la fila actual con el par clave/valor dado.",
+  "flashlog.logString": "Introduce la fila dada en el registro como texto, ignorando los pares clave/valor.",
+  "flashlog.setSerialMirroring": "Define si el registro de datos también debe transmitirse a través del puerto serie.\n* @param enable True para habilitar la transmisión del puerto serie, false para deshabilitar.",
+  "flashlog.setTimeStamp": "Determina el formato de los datos de marca de tiempo que se añadirán (si los hay).\nSi se solicita, las marcas de tiempo se añadirán automáticamente a cada fila de datos como un valor entero redondeado a la unidad especificada.\n* @param format El formato de marca de tiempo a utilizar."
+}

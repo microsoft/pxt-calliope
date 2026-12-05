@@ -1,0 +1,6 @@
+{
+  "input": "Eventos y datos de los sensores",
+  "input.onSound": "Registra un evento que se ejecuta al detectarse un sonido",
+  "input.setSoundThreshold": "Establece el umbral para un tipo de sonido.",
+  "input.soundLevel": "Detecta el volumen mediante el micrófono, desde 0 (silencio) a 255 (alto)"
+}

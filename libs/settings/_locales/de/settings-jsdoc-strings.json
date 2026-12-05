@@ -1,0 +1,18 @@
+{
+  "settings.clear": "Alle nicht-System-Einstellungen löschen.",
+  "settings.deviceSecrets": "Geheimnisse, die von jedem Programm auf dem Gerät geteilt werden",
+  "settings.exists": "Prüft, ob eine benannte Einstellung existiert.",
+  "settings.list": "Gibt eine Liste der Einstellungen zurück, die mit einem vorgegebenen Präfix beginnen.",
+  "settings.programSecrets": "Programmgeheimnisse",
+  "settings.readBuffer": "Benannte Einstellung als Puffer lesen. Gibt undefiniert zurück, wenn die Einstellung nicht gefunden wurde.",
+  "settings.readJSON": "Lese die benannte Einstellung als JSON-Objekt.",
+  "settings.readNumber": "Benannte Einstellung als Zahl lesen.",
+  "settings.readNumberArray": "Benannte Einstellung als Zahl lesen.",
+  "settings.readString": "Benannte Einstellung als String lesen.",
+  "settings.remove": "Benannte Einstellung entfernen.",
+  "settings.writeBuffer": "Setze die benannte Einstellung auf einen angegebenen Puffer.",
+  "settings.writeJSON": "Setze benannte Einstellungen auf ein gegebenes JSON-Objekt.",
+  "settings.writeNumber": "Setze benannte Einstellungen auf eine angegebene Zahl.",
+  "settings.writeNumberArray": "Setze benannte Einstellungen auf ein Array von Zahlen.",
+  "settings.writeString": "Benannte Einstellungen auf einen bestimmten String setzen."
+}

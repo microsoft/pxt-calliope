@@ -1,0 +1,15 @@
+{
+  "DetectedSound.Loud|block": "alto",
+  "DetectedSound.Quiet|block": "silencioso",
+  "SoundThreshold.Loud|block": "alto",
+  "SoundThreshold.Quiet|block": "silencioso",
+  "input.onSound|block": "al detectar el sonido %sound",
+  "input.setSoundThreshold|block": "establecer el umbral de sonido %sound al valor %value",
+  "input.setSoundThreshold|param|threshold|label": "umbral",
+  "input.soundLevel|block": "nivel de sonido",
+  "input|block": "entrada",
+  "{id:category}Input": "Entrada",
+  "{id:group}Configuration": "Configuración",
+  "{id:group}Events": "Eventos",
+  "{id:group}Sensors": "Sensores"
+}

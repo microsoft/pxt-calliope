@@ -1,0 +1,6 @@
+{
+  "samples.disable": "Audio deaktivieren",
+  "samples.enable": "Audio aktivieren",
+  "samples.playAsync": "Spielt ein Sample ab",
+  "samples.setSampleRate": "Legt die Abtastrate fest"
+}

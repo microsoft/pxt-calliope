@@ -75,7 +75,11 @@
         "parts/headphone.svg",
         "playable.ts",
         "_locales/de/core-jsdoc-strings.json",
-        "_locales/de/core-strings.json"
+        "_locales/de/core-strings.json",
+        "_locales/es/core-jsdoc-strings.json",
+        "_locales/es/core-strings.json",
+        "_locales/fr/core-jsdoc-strings.json",
+        "_locales/fr/core-strings.json"
     ],
     "testFiles": [],
     "dependencies": {},
@@ -129,7 +133,6 @@
                     "enabled": 1
                 }
             }
-            
         },
         "userConfigs": [
             {

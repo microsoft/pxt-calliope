@@ -1,0 +1,20 @@
+{
+  "record": "Funciones para manejar el micrófono y el altavoz integrados de la v2.",
+  "record.audioDuration": "Comprueba la duración del clip de audio grabado",
+  "record.audioIsPlaying": "Comprueba si la reproducción está activa",
+  "record.audioIsRecording": "Comprueba si el micrófono está escuchando",
+  "record.audioIsStopped": "Comprueba si la placa está grabando o reproduciendo",
+  "record.audioStatus": "Prueba lo que hace el audio",
+  "record.erase": "Borra el búfer",
+  "record.play": "Reproduce el clip de audio guardado en la memoria intermedia",
+  "record.playAudio": "Reproduce el audio grabado",
+  "record.record": "Graba un clip de audio",
+  "record.setBothSamples": "Configura la frecuencia de muestreo tanto para la entrada como para la salida",
+  "record.setInputSampleRate": "Cambia la frecuencia de muestreo del canal divisor (entrada de audio)",
+  "record.setMicGain": "Cambia la sensibilidad del micrófono. ¡Así cambia la calidad de la grabación!",
+  "record.setMicrophoneGain": "Configura la sensibilidad de la entrada de micrófono",
+  "record.setOutputSampleRate": "Cambia la frecuencia de muestreo del canal del mezclador (salida de audio)",
+  "record.setSampleRate": "Configura la frecuencia de muestreo para grabación, reproducción o ambas (por defecto)\n* @param hz La frecuencia de muestreo, en Hz",
+  "record.startRecording": "Graba un clip de audio de 3 segundos como máximo",
+  "record.stop": "Detener la grabación"
+}

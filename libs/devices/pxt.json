@@ -6,7 +6,13 @@
         "enums.d.ts",
         "shims.d.ts",
         "devices.cpp",
-        "devices.ts"
+        "devices.ts",
+        "_locales/de/devices-jsdoc-strings.json",
+        "_locales/de/devices-strings.json",
+        "_locales/es/devices-jsdoc-strings.json",
+        "_locales/es/devices-strings.json",
+        "_locales/fr/devices-jsdoc-strings.json",
+        "_locales/fr/devices-strings.json"
     ],
     "icon": "./static/packages/devices/icon.png",
     "hidden": true,

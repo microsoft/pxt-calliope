@@ -1,0 +1,6 @@
+{
+  "radio": "Communique les données via des paquets radio",
+  "radio.onReceivedMessage": "Enregistre le code à exécuter pour un message particulier",
+  "radio.onReceivedMessage|param|msg": "gestionnaire @param ",
+  "radio.sendMessage": "Diffuse un message par radio"
+}

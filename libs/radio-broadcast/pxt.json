@@ -2,5 +2,14 @@
     "name": "radio-broadcast",
     "description": "Adds new blocks for message communication in the radio category",
     "icon": "./static/packages/radio-broadcast/icon.png",
-    "additionalFilePath": "../../node_modules/pxt-common-packages/libs/radio-broadcast"
+    "additionalFilePath": "../../node_modules/pxt-common-packages/libs/radio-broadcast",
+    "files": [
+        "radio-broadcast.ts",
+        "_locales/de/radio-broadcast-jsdoc-strings.json",
+        "_locales/de/radio-broadcast-strings.json",
+        "_locales/es/radio-broadcast-jsdoc-strings.json",
+        "_locales/es/radio-broadcast-strings.json",
+        "_locales/fr/radio-broadcast-jsdoc-strings.json",
+        "_locales/fr/radio-broadcast-strings.json"
+    ]
 }

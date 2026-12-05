@@ -1,0 +1,23 @@
+{
+  "ColorHues": "Tonos de color bien conocidos",
+  "Colors": "Colores conocidos",
+  "color": "Manipulación de color",
+  "color.ColorBuffer": "Un búfer de colores",
+  "color.ColorBuffer.write": "Escribe el contenido del buffer de color src comenzando en el inicio dstOffset del buffer actual",
+  "color.ColorBuffer.write|param|dstOffset": "@param src",
+  "color.ColorBufferLayout.ARGB": "Color RGB de 32 bits con alfa",
+  "color.ColorBufferLayout.RGB": "Color RGB de 24 bits",
+  "color.createBuffer": "Convierte una matriz de colores en un búfer de color",
+  "color.fade": "Funde el color por el brillo",
+  "color.fade|param|brightness": "la cantidad de brillo a aplicar al color, ej: 128",
+  "color.fade|param|color": "color para fundir",
+  "color.hsv": "Convierte un color HSV (tono, saturación, valor) a RGB",
+  "color.hsv|param|hue": "valor del canal de tono entre 0 y 255. ej: 255",
+  "color.hsv|param|sat": "valor del canal de saturación entre 0 y 255. ej: 255",
+  "color.hsv|param|val": "valor del canal de valores entre 0 y 255. ej: 255",
+  "color.rgb": "Convierte canales rojo, verde y azul en un color RGB",
+  "color.rgb|param|blue": "valor del canal azul entre 0 y 255. Por ejemplo: 255",
+  "color.rgb|param|green": "valor del canal verde entre 0 y 255. Por ejemplo: 255",
+  "color.rgb|param|red": "valor del canal rojo entre 0 y 255. Por ejemplo: 255",
+  "color.wellKnown": "Obtiene el valor RGB de un color conocido"
+}
