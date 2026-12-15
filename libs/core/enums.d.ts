@@ -720,15 +720,33 @@ declare namespace led {
     P0 = 100,  // MICROBIT_ID_IO_P0
     P1 = 101,  // MICROBIT_ID_IO_P1
     P2 = 102,  // MICROBIT_ID_IO_P2
+    P3 = 103,  // MICROBIT_ID_IO_P3
+    C8 = 108,  // MICROBIT_ID_IO_P8
+    //% blockHidden=true
     P8 = 108,  // MICROBIT_ID_IO_P8
+    C12 = 112,  // MICROBIT_ID_IO_P12
+    //% blockHidden=true
     P12 = 112,  // MICROBIT_ID_IO_P12
+    C13 = 113,  // MICROBIT_ID_IO_P13
+    //% blockHidden=true
     P13 = 113,  // MICROBIT_ID_IO_P13
+    C14 = 114,  // MICROBIT_ID_IO_P14
+    //% blockHidden=true
     P14 = 114,  // MICROBIT_ID_IO_P14
+    C15 = 115,  // MICROBIT_ID_IO_P15
+    //% blockHidden=true
     P15 = 115,  // MICROBIT_ID_IO_P15
+    //% block="C16 (A1 RX)"
+    C16 = 116,  // MICROBIT_ID_IO_P16
+    //% blockHidden=true
     P16 = 116,  // MICROBIT_ID_IO_P16
-    //% block="A1 RX"
+    //% block="A1 RX" blockHidden=true
     A1_RX = 116,  // MICROBIT_ID_IO_P16
-    //% block="A1 TX"
+    //% block="C17 (A1 TX)"
+    C17 = 117,  // MICROBIT_ID_IO_P17
+    //% blockHidden=true
+    P17 = 117,  // MICROBIT_ID_IO_P17
+    //% block="A1 TX" blockHidden=true
     A1_TX = 117,  // MICROBIT_ID_IO_P17
     USB_TX = 1001,
     USB_RX = 1002,
@@ -794,6 +812,8 @@ declare namespace serial {
     P1 = 101,  // MICROBIT_ID_IO_P1
     //% block="P2"
     P2 = 102,  // MICROBIT_ID_IO_P2
+    //% block="P3"
+    P3 = 103,  // MICROBIT_ID_IO_P3
     //% block="logo"
     LOGO = 121,  // MICROBIT_ID_LOGO
     }

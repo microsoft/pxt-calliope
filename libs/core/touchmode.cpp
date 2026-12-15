@@ -19,6 +19,8 @@ enum class TouchTarget {
     P1 = MICROBIT_ID_IO_P1,
     //% block="P2"
     P2 = MICROBIT_ID_IO_P2,
+    //% block="P3"
+    P3 = MICROBIT_ID_IO_P3,
     //% block="logo"
     LOGO = MICROBIT_ID_LOGO
 };
@@ -27,13 +29,14 @@ namespace pins {
 
    /**
     * Configure the touch detection for the pins and logo.
-    * P0, P1, P2 use resistive touch by default.
+    * P0, P1, P2, P3 use resistive touch by default.
     * The logo uses capacitative touch by default.
     * @param name target to change the touch mode for
     * @param mode the touch mode to use
     */
     //% weight=60
     //% blockId=device_touch_set_type block="set %name to touch mode %mode"
+    //% blockHidden=true
     //% advanced=true
     //% group="Calliope mini V3"
     //% help=pins/touch-set-mode

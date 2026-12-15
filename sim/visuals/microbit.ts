@@ -266,6 +266,21 @@ namespace pxsim.visuals {
         .sim-board, .sim-display, sim-button {
             fill: #111;
         }
+        .sim-version-label {
+            fill: #F6C426;
+            font-family: "Segoe UI", Helvetica, Arial, sans-serif;
+            font-size: 26px;
+            font-weight: bold;
+            text-anchor: end;
+            cursor: pointer;
+            user-select: none;
+        }
+        .sim-version-label:hover {
+            fill: #FFE07A;
+        }
+        .sim-reset-button {
+            cursor: pointer;
+        }
         .sim-button-outer.hover {
             stroke:grey;
             stroke-width: 3px;
@@ -697,6 +712,15 @@ namespace pxsim.visuals {
         disableTilt?: boolean;
     }
 
+    // Motor placement in board coordinates, below the board (MB_HEIGHT = 630). The breadboard
+    // layout scales the board by 1.5 and centres the breadboard (495 wide) under it, leaving a
+    // free strip ~100 board units wide on each side (x < 100 and x > 430) for y 630..~910.
+    // The motors sit in those strips so servos/parts on the breadboard stay visible:
+    // M0 left, M1 right (the single mini 1/2 motor uses the right strip).
+    const MOTOR_BODY_Y = 720;
+    const MOTOR_BODY_X = [50, 480];
+    const MOTOR_SCALE = 1.4;
+
     export class MicrobitBoardSvg implements BoardView {
         public element: SVGSVGElement;
         private style: SVGStyleElement;
@@ -757,6 +781,7 @@ namespace pxsim.visuals {
         private motorRotors: SVGElement[];
         private motorGroups: SVGElement[];
         private buttonGroup: SVGGElement;
+        private versionLabel: SVGTextElement;
         private pinDragSurfaces: Map<SVGElement> = {};
         private pinNmToCoord: Map<Coord> = {
 			"EXT_PWR": [
@@ -1280,7 +1305,10 @@ namespace pxsim.visuals {
         //   M0 speed=M_A_IN2(153) dir=M_A_IN1(152), M1 speed=M_B_IN2(155) dir=M_B_IN1(154).
         // Draws a motor body with cables plugged into the M0/M1 +/- pads; the rotor
         // spins with speed proportional to |power| and direction from the DIR pin.
-        // Body positions are easy to tweak — adjust bodyX/bodyY below.
+        // Body positions are easy to tweak — adjust bodyX/bodyY below. The bodies sit below the
+        // board (y > MB_HEIGHT) in the breadboard area: a program with a motor gets the
+        // zoomed-out breadboard layout (dalboard.ts initAsync), and the board <svg> has
+        // overflow: visible, so they render there like servos.
         private updateMotor() {
             const state = this.board;
             if (!state) return;
@@ -1301,11 +1329,11 @@ namespace pxsim.visuals {
             // M0 is on the inner row (y=398.9), M1 on the outer row (y=381.7); both rows share the
             // same x, so when both motors are shown their cables would run on top of each other near
             // the header. Nudge the pads apart in x (same trick as the GND/+3v3 split): M0's pads go
-            // left and M1's go right, matching their body order (M0 bodyX=400, M1 bodyX=475) so the
+            // left and M1's go right, matching their body order (M0 in the left strip, M1 in the right one) so the
             // cables stay separated and don't cross.
             const MOTORS = [
-                { speedPin: DAL.MICROBIT_ID_IO_M_A_IN2, dirPin: DAL.MICROBIT_ID_IO_M_A_IN1, plus: [351, 398.9], minus: [367, 398.9], bodyX: 400, bodyY: 580, label: "M0" },
-                { speedPin: DAL.MICROBIT_ID_IO_M_B_IN2, dirPin: DAL.MICROBIT_ID_IO_M_B_IN1, plus: [355, 381.7], minus: [371, 381.7], bodyX: 475, bodyY: 580, label: "M1" }
+                { speedPin: DAL.MICROBIT_ID_IO_M_A_IN2, dirPin: DAL.MICROBIT_ID_IO_M_A_IN1, plus: [351, 398.9], minus: [367, 398.9], bodyX: MOTOR_BODY_X[0], bodyY: MOTOR_BODY_Y, label: "M0" },
+                { speedPin: DAL.MICROBIT_ID_IO_M_B_IN2, dirPin: DAL.MICROBIT_ID_IO_M_B_IN1, plus: [355, 381.7], minus: [371, 381.7], bodyX: MOTOR_BODY_X[1], bodyY: MOTOR_BODY_Y, label: "M1" }
             ];
 
             MOTORS.forEach((m, i) => {
@@ -1343,14 +1371,13 @@ namespace pxsim.visuals {
         // M1_DIR for reverse, so the active pin gives the speed and which one gives the direction.
         private updateSingleMotor(ec: pxsim.EdgeConnectorState, state: pxsim.DalBoard) {
             // Only the v1/v2 single-motor block (motors.motorPower) shows a motor on the v2 board.
-            // The v3 dualMotorPower block deliberately shows nothing here, even though both drive
-            // the same DRV8837 pins at runtime — the distinction is which block the program uses.
+            // The v3 dualMotorPower block is a no-op on v1/v2, so it shows nothing here.
             const show = !!state.singleMotorUsed;
 
             // M0+ pad and M0- pad (silk M1+) centres in the v2 artwork; body sits below, centred.
             const M0PLUS = [239.4, 389.3], M0MINUS = [255.8, 391.7];
             if (show && !this.motorGroups[0])
-                this.buildMotor({ plus: M0PLUS, minus: M0MINUS, bodyX: 247, bodyY: 560, label: "M0" }, 0);
+                this.buildMotor({ plus: M0PLUS, minus: M0MINUS, bodyX: MOTOR_BODY_X[1], bodyY: MOTOR_BODY_Y, label: "M0" }, 0);
 
             const g = this.motorGroups[0];
             const rotor = this.motorRotors[0];
@@ -1383,23 +1410,27 @@ namespace pxsim.visuals {
             const minus = { x: m.minus[0], y: m.minus[1] };
 
             const g = svg.child(this.g, "g", { class: "sim-motor" }) as SVGGElement;
+            const k = MOTOR_SCALE;
             // terminals on the top of the housing (the motor sits well below the Steckleiste)
-            const tPlus = { x: m.bodyX - 12, y: m.bodyY - 28 };
-            const tMinus = { x: m.bodyX + 12, y: m.bodyY - 28 };
+            const tPlus = { x: m.bodyX - 12 * k, y: m.bodyY - 28 * k };
+            const tMinus = { x: m.bodyX + 12 * k, y: m.bodyY - 28 * k };
             // cables first (so the housing covers their ends): red = +, black = -. Vertical S-curve.
             svg.child(g, "path", { class: "sim-motor-cable", stroke: "#d7263d", "stroke-width": 3,
                 d: `M${plus.x},${plus.y} C ${plus.x},${(plus.y + tPlus.y) / 2} ${tPlus.x},${(plus.y + tPlus.y) / 2} ${tPlus.x},${tPlus.y}` });
             svg.child(g, "path", { class: "sim-motor-cable", stroke: "#222222", "stroke-width": 3,
                 d: `M${minus.x},${minus.y} C ${minus.x},${(minus.y + tMinus.y) / 2} ${tMinus.x},${(minus.y + tMinus.y) / 2} ${tMinus.x},${tMinus.y}` });
-            // housing
-            svg.child(g, "circle", { cx: m.bodyX, cy: m.bodyY, r: 27, fill: "#3a3a40", stroke: "#1c1c20", "stroke-width": 2 });
+            // housing, rotor and label, drawn at unit size around the body centre and scaled
+            const body = svg.child(g, "g", {
+                transform: `translate(${m.bodyX},${m.bodyY}) scale(${k}) translate(${-m.bodyX},${-m.bodyY})`
+            }) as SVGGElement;
+            svg.child(body, "circle", { cx: m.bodyX, cy: m.bodyY, r: 27, fill: "#3a3a40", stroke: "#1c1c20", "stroke-width": 2 });
             // rotor (the spinning part)
-            const rotor = svg.child(g, "g", { class: "sim-motor-rotor" }) as SVGGElement;
+            const rotor = svg.child(body, "g", { class: "sim-motor-rotor" }) as SVGGElement;
             svg.child(rotor, "rect", { x: m.bodyX - 23, y: m.bodyY - 3.5, width: 46, height: 7, rx: 2, fill: "#c9ccce" });
             svg.child(rotor, "rect", { x: m.bodyX - 3.5, y: m.bodyY - 23, width: 7, height: 46, rx: 2, fill: "#9aa0a3" });
-            svg.child(g, "circle", { cx: m.bodyX, cy: m.bodyY, r: 5, fill: "#1c1c20" });
+            svg.child(body, "circle", { cx: m.bodyX, cy: m.bodyY, r: 5, fill: "#1c1c20" });
             // label
-            const t = svg.child(g, "text", { x: m.bodyX, y: m.bodyY + 44, class: "sim-text centered" }) as SVGTextElement;
+            const t = svg.child(body, "text", { x: m.bodyX, y: m.bodyY + 44, class: "sim-text centered" }) as SVGTextElement;
             t.setAttribute("text-anchor", "middle");
             t.textContent = m.label;
 
@@ -2505,9 +2536,25 @@ namespace pxsim.visuals {
             this.buttons = btnids.map(n => this.element.getElementById(n) as SVGElement);
             this.buttons.forEach(b => U.addClass(b, "sim-button"));
 
+            // Board revision label, left of the USB jack (click switches v3 <-> v1/v2).
+            this.versionLabel = svg.child(this.g, "text", {
+                class: "sim-version-label", x: 212, y: 84
+            }) as SVGTextElement;
+            this.versionLabel.textContent = this.domHardwareVersion == 2 ? "1+2" : "3.0";
+            svg.hydrate(this.versionLabel, {
+                title: this.domHardwareVersion == 2
+                    ? pxsim.localization.lf("Calliope mini 1/2 - click to switch to Calliope mini 3")
+                    : pxsim.localization.lf("Calliope mini 3 - click to switch to Calliope mini 1/2")
+            });
+
+            // Controls group (A+B, gestures): bringControlsToFront() re-parents it above the
+            // breadboard wire layers so wires run beneath these buttons.
+            this.buttonGroup = svg.child(this.element, "g") as SVGGElement;
+
             // BTN A+B
             const outerBtn = (left: number, top: number) => {
                 const button = this.mkBtn(left, top, 'A + B');
+                this.buttonGroup.appendChild(button.outer);
                 this.buttonsOuter.push(button.outer);
                 this.buttons.push(button.inner);
                 return button;
@@ -2529,9 +2576,6 @@ namespace pxsim.visuals {
                 });
                 svg.hydrate(this.microphoneLed, { title: pxsim.localization.lf("microphone") });
             }
-
-            this.buttonGroup = svg.child(this.element, "g") as SVGGElement;
-
         }
 
         private mkBtn(left: number, top: number, text: string): { outer: SVGElement, inner: SVGElement } {
@@ -2612,6 +2656,8 @@ namespace pxsim.visuals {
                 this.attachPinsTouchEvents();
                 this.attachABEvents();
                 this.attachAPlusBEvents();
+                this.attachResetEvents();
+                this.attachVersionLabelEvents();
                 this.attachKeyboardEvents();
             });
         }
@@ -2995,6 +3041,47 @@ namespace pxsim.visuals {
                     this.board.bus.queue(state.id, DAL.MICROBIT_BUTTON_EVT_CLICK);
                 });
             }
+        }
+
+        // The white reset button next to the USB jack restarts the program, like the
+        // control.reset() block (posts the simulator "restart" command to the editor).
+        private attachResetEvents() {
+            const btn = this.element.getElementById("RESET_BUTTON") as SVGElement;
+            const box = this.element.getElementById("RESET_Box") as SVGElement;
+            if (!btn) return;
+            const targets = [btn, box].filter(e => !!e);
+            const setPressed = (pressed: boolean) => {
+                if (pressed) svg.fill(btn, "#BBBBBB");
+                else btn.style.removeProperty("fill");
+            };
+            targets.forEach(el => {
+                U.addClass(el, "sim-reset-button");
+                pointerEvents.down.forEach(evid => el.addEventListener(evid, () => setPressed(true)));
+                el.addEventListener(pointerEvents.leave, () => setPressed(false));
+                el.addEventListener(pointerEvents.up, () => {
+                    setPressed(false);
+                    pxsim.control.reset();
+                });
+            });
+            svg.hydrate(btn, { title: pxsim.localization.lf("reset") });
+            accessibility.makeFocusable(btn);
+            accessibility.setAria(btn, "button", pxsim.localization.lf("reset"));
+            accessibility.enableKeyboardInteraction(btn, () => setPressed(true), () => {
+                setPressed(false);
+                pxsim.control.reset();
+            });
+        }
+
+        // Small gold label left of the USB jack showing the simulated revision ("3.0" for
+        // Calliope mini 3, "1/2" for mini 1.x/2.x); clicking it switches to the other board.
+        private attachVersionLabelEvents() {
+            const label = this.versionLabel;
+            if (!label) return;
+            const toggle = () => this.board.switchHardwareVersion();
+            label.addEventListener("click", toggle);
+            accessibility.makeFocusable(label);
+            accessibility.setAria(label, "button", pxsim.localization.lf("switch board version"));
+            accessibility.enableKeyboardInteraction(label, undefined, toggle);
         }
 
         private attachAPlusBEvents() {
