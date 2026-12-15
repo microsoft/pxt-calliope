@@ -1839,9 +1839,23 @@ export function setProjectView(view: pxt.editor.IProjectView) {
 // is a no-op, while swapping to the other revision always re-runs the sim.
 let simVariant: string | undefined = undefined;
 function syncSimulatorWithDevice(variant: string | undefined) {
-    if (!variant || variant === simVariant) return;
+    if (!variant) return;
+    // Every (re)connect, also of the same board: tell the simulator, which drops a board
+    // revision picked by hand on its version label and, if it still shows a different
+    // board than the connected one, restarts itself or asks for a fresh run
+    // (sim/dalboard.ts DalBoard.onDeviceConnected -> "calliope.simBoardMismatch").
+    // simVariant alone cannot tell: the sim may have restarted meanwhile without a device
+    // (default v3) or been switched by hand.
+    notifySimulatorDeviceConnected(variant);
+    if (variant === simVariant) return;
     simVariant = variant;
     log(`simulator: matching board to connected device (${variant})`);
+    restartSimulatorForDevice(variant);
+}
+
+let lastDeviceRestart: { variant: string, time: number } = undefined;
+function restartSimulatorForDevice(variant: string) {
+    lastDeviceRestart = { variant, time: Date.now() };
     try {
         if (!projectView) return;
         // Stop, then start -- neither call on its own works here:
@@ -1885,6 +1899,35 @@ function syncSimulatorWithDevice(variant: string | undefined) {
         attempt(1);
     } catch (e) {
         pxt.log(`simulator: could not request restart: ${e}`);
+    }
+}
+
+// The simulator answers a connect notification with "calliope.simBoardMismatch" when it
+// shows another board than the connected one and only a fresh run (new `theme`) can fix it.
+// Ignored right after a restart this file started for the same board: that restart, and
+// its retry, already deliver the new variant.
+let simBoardMismatchListener = false;
+function notifySimulatorDeviceConnected(variant: string) {
+    if (!simBoardMismatchListener) {
+        simBoardMismatchListener = true;
+        window.addEventListener("message", ev => {
+            const d = ev.data;
+            if (!d || d.type !== "calliope.simBoardMismatch" || !d.variant) return;
+            if (lastDeviceRestart && lastDeviceRestart.variant === d.variant
+                && Date.now() - lastDeviceRestart.time < 3000) return;
+            log(`simulator: board differs from connected device (${d.variant}), restarting`);
+            simVariant = d.variant;
+            restartSimulatorForDevice(d.variant);
+        });
+    }
+    try {
+        const frames = document.querySelectorAll("div.simframe iframe");
+        for (let i = 0; i < frames.length; i++) {
+            const w = (frames[i] as HTMLIFrameElement).contentWindow;
+            if (w) w.postMessage({ type: "custom", content: { kind: "calliope.deviceConnected", variant } }, "*");
+        }
+    } catch (e) {
+        pxt.log(`simulator: could not notify device connection: ${e}`);
     }
 }
 

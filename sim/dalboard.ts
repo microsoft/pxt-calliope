@@ -210,6 +210,57 @@ namespace pxsim {
             return 0;
         }
 
+        // Revision picked by the user via the version label on the board (see
+        // MicrobitBoardSvg.attachVersionLabelEvents). Remembered together with the revision it
+        // overrode ("auto": WebUSB device / simulatorBoardVersion() / default), so it is dropped
+        // as soon as that automatic choice changes, e.g. when a different board gets connected.
+        // Kept in a static (survives restarts in the same iframe) and in sessionStorage (survives
+        // an iframe reload).
+        private static versionOverride: { auto: number, version: number };
+        private static VERSION_OVERRIDE_KEY = "calliope:simBoardVersion";
+
+        private static loadVersionOverride(): { auto: number, version: number } {
+            if (DalBoard.versionOverride) return DalBoard.versionOverride;
+            try {
+                const raw = window.sessionStorage.getItem(DalBoard.VERSION_OVERRIDE_KEY);
+                if (raw) DalBoard.versionOverride = JSON.parse(raw);
+            } catch (e) { }
+            return DalBoard.versionOverride;
+        }
+
+        private static saveVersionOverride(ov: { auto: number, version: number }) {
+            DalBoard.versionOverride = ov;
+            try {
+                if (ov) window.sessionStorage.setItem(DalBoard.VERSION_OVERRIDE_KEY, JSON.stringify(ov));
+                else window.sessionStorage.removeItem(DalBoard.VERSION_OVERRIDE_KEY);
+            } catch (e) { }
+        }
+
+        private autoHardwareVersion = 3;
+
+        // Sent by editor/flash.ts on every WebUSB (re)connect of a Calliope mini: the connected
+        // board always wins over a revision picked on the version label. If this run shows
+        // another board: when it was started for the connected revision (the board was only
+        // switched by hand) a plain restart of the cached run fixes it; otherwise (e.g. started
+        // without a device, default v3) the editor must start a fresh run with the new variant.
+        static onDeviceConnected(variant: string) {
+            DalBoard.saveVersionOverride(undefined);
+            const connected = DalBoard.hardwareVersionFromTheme(variant);
+            const b = runtime && !runtime.dead && runtime.board as DalBoard;
+            if (!connected || !b || !(b instanceof DalBoard) || b.hardwareVersion === connected) return;
+            if (b.autoHardwareVersion === connected) pxsim.control.reset();
+            else Runtime.postMessage({ type: "calliope.simBoardMismatch", variant } as any);
+        }
+
+        // Switch between the mini 3 board and the mini 1/2 board and restart the program.
+        switchHardwareVersion() {
+            const next = this.hardwareVersion >= 3 ? 2 : 3;
+            DalBoard.saveVersionOverride(next === this.autoHardwareVersion
+                ? undefined
+                : { auto: this.autoHardwareVersion, version: next });
+            pxsim.control.reset();
+        }
+
         ensureHardwareVersion(version: number) {
             if (version > this.hardwareVersion) {
                 this.hardwareVersion = version;
@@ -228,9 +279,14 @@ namespace pxsim {
             // there is one (editor/flash.ts restarts the sim when it changes), else a revision
             // requested by the program via control.simulatorBoardVersion() (docs pages),
             // otherwise v3.
-            this.hardwareVersion = DalBoard.hardwareVersionFromTheme(msg.theme)
+            // A revision the user picked on the board's version label wins while the
+            // automatic choice stays the same.
+            this.autoHardwareVersion = DalBoard.hardwareVersionFromTheme(msg.theme)
                 || DalBoard.requestedBoardVersion(fnArgs)
                 || 3;
+            const ov = DalBoard.loadVersionOverride();
+            if (ov && ov.auto !== this.autoHardwareVersion) DalBoard.saveVersionOverride(undefined);
+            this.hardwareVersion = (ov && ov.auto === this.autoHardwareVersion) ? ov.version : this.autoHardwareVersion;
 
             // Show, from sim start, only the motor channel(s) the program actually uses — derived
             // from the tracked Motor argument of motors.dualMotorPower (trackArgs=0). Each tracked
@@ -265,12 +321,22 @@ namespace pxsim {
             if (anyMotor && !this.motorUsed[0] && !this.motorUsed[1])
                 this.motorUsed = [true, true];
 
+            // Motors are drawn below the board (visuals/microbit.ts updateMotor), so a program
+            // that shows one gets the same zoomed-out board + breadboard-area layout as servos.
+            // With no breadboard parts pxtsim hides the breadboard grid itself (as for
+            // croc-wired servos) but keeps the space below the board.
+            const showsMotor = this.hardwareVersion == 2
+                ? this.singleMotorUsed
+                : (this.motorUsed[0] || this.motorUsed[1]);
+
             const opts: visuals.BoardHostOpts = {
                 state: this,
                 boardDef: boardDef,
                 partsList: cmpsList,
                 partDefs: cmpDefs,
                 fnArgs: fnArgs,
+                forceBreadboardLayout: showsMotor,
+                forceBreadboardRender: showsMotor,
                 maxWidth: "100%",
                 maxHeight: "100%",
                 highContrast: msg.highContrast
@@ -281,6 +347,13 @@ namespace pxsim {
                 boardDef: boardDef,
                 highContrast: msg.highContrast
             }), opts);
+
+            // pxtsim only decides to hide the (empty) breadboard grid when it placed parts; with
+            // motors alone nothing is placed, the grid stays visible and is drawn over the area
+            // below the board. Hide it, as pxtsim does for croc-wired servos.
+            const anyBreadboardPart = (cmpsList || []).some(n => !!cmpDefs[n]);
+            const bb = (this.viewHost as any).breadboard as visuals.Breadboard;
+            if (showsMotor && !anyBreadboardPart && bb) bb.hide();
 
             document.body.innerHTML = ""; // clear children
             if (shouldShowMute()) {
@@ -359,4 +432,14 @@ namespace pxsim {
         const pinNum = parseInt(m[2]);
         return board().edgeConnectorState.pins[pinNum]
     }
+
+    const prevCustomMessageHandler = pxsim.handleCustomMessage;
+    pxsim.handleCustomMessage = (msg: pxsim.SimulatorCustomMessage) => {
+        const c = msg && msg.content;
+        if (c && c.kind === "calliope.deviceConnected") {
+            DalBoard.onDeviceConnected(c.variant);
+            return;
+        }
+        if (prevCustomMessageHandler) prevCustomMessageHandler(msg);
+    };
 }

@@ -14,19 +14,40 @@
 
 // make sure USB_TX and USB_RX don't overlap with other pin ids
 // also, 1001,1002 need to be kept in sync with getPin() function
+// Same layout as DigitalPin (pins.cpp): P0-P3, then the C pins that are free for serial
+// (the LED display and button pins C4-C7, C9-C11, C18 are left out). The old P8, P12-P17
+// and A1_RX/A1_TX names stay as hidden aliases so existing programs keep working.
 enum SerialPin {
     P0 = MICROBIT_ID_IO_P0,
     P1 = MICROBIT_ID_IO_P1,
     P2 = MICROBIT_ID_IO_P2,
+    P3 = MICROBIT_ID_IO_P3,
+    C8 = MICROBIT_ID_IO_P8,
+    //% blockHidden=true
     P8 = MICROBIT_ID_IO_P8,
+    C12 = MICROBIT_ID_IO_P12,
+    //% blockHidden=true
     P12 = MICROBIT_ID_IO_P12,
+    C13 = MICROBIT_ID_IO_P13,
+    //% blockHidden=true
     P13 = MICROBIT_ID_IO_P13,
+    C14 = MICROBIT_ID_IO_P14,
+    //% blockHidden=true
     P14 = MICROBIT_ID_IO_P14,
+    C15 = MICROBIT_ID_IO_P15,
+    //% blockHidden=true
     P15 = MICROBIT_ID_IO_P15,
+    //% block="C16 (A1 RX)"
+    C16 = MICROBIT_ID_IO_P16,
+    //% blockHidden=true
     P16 = MICROBIT_ID_IO_P16,
-    //% block="A1 RX"
+    //% block="A1 RX" blockHidden=true
     A1_RX = MICROBIT_ID_IO_P16,
-    //% block="A1 TX"
+    //% block="C17 (A1 TX)"
+    C17 = MICROBIT_ID_IO_P17,
+    //% blockHidden=true
+    P17 = MICROBIT_ID_IO_P17,
+    //% block="A1 TX" blockHidden=true
     A1_TX = MICROBIT_ID_IO_P17,
     USB_TX = 1001,
     USB_RX = 1002
