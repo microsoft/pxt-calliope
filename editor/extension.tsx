@@ -7,6 +7,8 @@ import * as dialogs from "./dialogs";
 import * as flash from "./flash";
 import * as hostLink from "./hostLink";
 import * as patch from "./patch";
+import * as pairDialog from "./pairdialog";
+import * as appDownload from "./appdownload";
 
 pxt.editor.initExtensionsAsync = function (opts: pxt.editor.ExtensionOptions): Promise<pxt.editor.ExtensionResult> {
     pxt.debug('loading calliope mini target extensions...')
@@ -50,6 +52,8 @@ pxt.editor.initExtensionsAsync = function (opts: pxt.editor.ExtensionOptions): P
     allowErrorListTextSelection();
 
     res.mkPacketIOWrapper = flash.mkPacketIOWrapper;
+    pairDialog.install(res, opts.projectView); // download: skip "connect" step, X cancels
+    appDownload.install(res); // iOS app (?app=ios): download without the "Download ready" dialog
     hostLink.install(res); // embedded in Calliope Campus: show the host's connection
     res.blocklyPatch = patch.patchBlocks;
     res.showProgramTooLargeErrorAsync = dialogs.showProgramTooLargeErrorAsync;
