@@ -15,6 +15,7 @@
   "AnalogPin.C17|block": "C17 (A1 TX)",
   "AnalogPin.C19|block": "C19 (A0 SCL)",
   "AnalogPin.C20|block": "C20 (A0 SDA)",
+  "AnalogReadWritePin.A1_RX|block": "A1 RX",
   "AnalogReadWritePin.C16|block": "C16 (A1 RX)",
   "Array._pickRandom|block": "obtener valor aleatorio de %list",
   "Array._pickRandom|param|this|label": "lista a comprobar",
