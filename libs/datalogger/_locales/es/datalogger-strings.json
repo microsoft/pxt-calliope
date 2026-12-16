@@ -37,6 +37,6 @@
   "datalogger.setColumns|block": "configura columnas $cols",
   "datalogger.setColumns|param|cols|label": "valor",
   "datalogger|block": "Registrador de datos",
-  "{id:category}Datalogger": "Registro de datos",
+  "{id:category}Datalogger": "Registrador de datos",
   "{id:group}Calliope mini V3": "Calliope mini V3"
 }
