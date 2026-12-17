@@ -16,7 +16,11 @@ enum AnalogReadWritePin {
     P1 = AnalogPin.P1,
     //% blockIdentity="pins._analogReadWritePinShadow"
     P2 = AnalogPin.P2,
+    // P3 has no analog input on the Calliope mini 3 (nRF P1_03 has no SAADC channel,
+    // so analogRead returns -1002); it is kept so that existing programs still compile,
+    // but not offered in the dropdown (v8 did not offer it either)
     //% blockIdentity="pins._analogReadWritePinShadow"
+    //% blockHidden=true
     P3 = AnalogPin.P3,
     //% blockIdentity="pins._analogReadWritePinShadow"
     C4 = AnalogPin.C4,
