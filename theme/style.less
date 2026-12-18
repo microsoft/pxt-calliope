@@ -229,3 +229,12 @@
         }
     }
 }
+
+/* Error list: let the user select/copy error messages (pxt makes buttons unselectable). */
+.errorList .errorListInner {
+    .item, .exceptionMessage, .item *, .exceptionMessage * {
+        -webkit-user-select: text;
+        -moz-user-select: text;
+        user-select: text;
+    }
+}

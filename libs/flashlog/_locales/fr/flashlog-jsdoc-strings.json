@@ -1,0 +1,15 @@
+{
+  "flashlog": "Stockage de données structurées dans la mémoire flash.",
+  "flashlog.beginRow": "Crée une nouvelle ligne dans le journal, prête à être remplie par la fonction logData()",
+  "flashlog.clear": "Réinitialise toutes les données stockées dans le stockage persistant.",
+  "flashlog.endRow": "Complète une ligne dans le journal et la pousse sur le stockage persistant.",
+  "flashlog.getNumberOfRows": "Nombre de lignes actuellement utilisées par l'enregistreur de données, en comptant à partir de fromRowIndex\nL'en-tête compte comme première ligne\n\n@returns en-tête + lignes",
+  "flashlog.getNumberOfRows|param|fromRowIndex": "index de départ (à partir de 0) : valeur par défaut 0",
+  "flashlog.getRows": "Obtenir toutes les lignes séparées par un saut de ligne et chaque colonne séparée par une virgule.\nEn commençant à l'index fromRowIndex (à partir de 0) et en comptant nRows lignes incluses.\n\n\n@returns Chaîne où les sauts de ligne séparent les lignes et les virgules les colonnes",
+  "flashlog.getRows|param|fromRowIndex": "index de départ (à partir de 0)",
+  "flashlog.getRows|param|nRows": "nombre de lignes à partir de fromRowIndex (inclus)",
+  "flashlog.logData": "Remplit la ligne courante avec la paire clé/valeur donnée.",
+  "flashlog.logString": "Injecte la ligne donnée dans le journal sous forme de texte, en ignorant les paires clé/valeur.",
+  "flashlog.setSerialMirroring": "Défini si l’enregistrement des données doit également être diffusé en continu sur le port série.\n* @param enable True pour activer la diffusion en continu sur port série, false pour désactiver.",
+  "flashlog.setTimeStamp": "Détermine le format des données d'horodatage à ajouter (le cas échéant).\nSi demandé, les horodatages seront automatiquement ajoutés à chaque ligne de données\ncomme un entier arrondi à l'unité spécifiée.\n* @param format Le format de l'horodatage à utiliser."
+}

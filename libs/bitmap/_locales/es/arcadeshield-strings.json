@@ -1,0 +1,8 @@
+{
+  "bitmap|block": "mapa de bits",
+  "helpers|block": "ayudantes",
+  "{id:category}Bitmap": "Mapa de bits",
+  "{id:category}Helpers": "Ayudantes",
+  "{id:category}ScreenBitmap": "Mapa de bits de pantalla",
+  "{id:category}_helpers_workaround": "_helpers_workaround"
+}

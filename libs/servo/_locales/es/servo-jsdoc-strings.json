@@ -1,0 +1,14 @@
+{
+  "servos.Servo.maxAngle": "Obtiene el ángulo máximo para el servo",
+  "servos.Servo.minAngle": "Obtiene el ángulo mínimo para el servo",
+  "servos.Servo.run": "Establecer el acelerador en un servo continuo",
+  "servos.Servo.run|param|speed": "el acelerador del motor de -100% a 100%",
+  "servos.Servo.setAngle": "Establece el ángulo del servo",
+  "servos.Servo.setPulse": "Establece el ancho del pulso al servo en microsegundos",
+  "servos.Servo.setPulse|param|micros": "el ancho del pulso en microsegundos",
+  "servos.Servo.setRange": "Establecer el rango de ángulo de rotación posible para el servo entre 0 y 180",
+  "servos.Servo.setRange|param|maxAngle": "el ángulo máximo de 90 a 180",
+  "servos.Servo.setRange|param|minAngle": "el ángulo mínimo de 0 a 90",
+  "servos.Servo.setStopOnNeutral": "Ajuste el modo de parada de servo para que se detenga cuando el ángulo de rotación esté en la posición neutral, 90 grados.",
+  "servos.Servo.stop": "Deje de enviar comandos al servo para que su rotación se detenga en la posición actual."
+}

@@ -3,5 +3,25 @@
     "disablesVariants": [
         "mbdal"
     ],
-    "additionalFilePath": "../../node_modules/pxt-common-packages/libs/settings"
+    "additionalFilePath": "../../node_modules/pxt-common-packages/libs/settings",
+    "files": [
+        "README.md",
+        "RAFFS.cpp",
+        "RAFFS.h",
+        "Flash.h",
+        "STM32Flash.cpp",
+        "SAMDFlash.cpp",
+        "NRF52Flash.cpp",
+        "RP2040Flash.cpp",
+        "settings.cpp",
+        "settings.ts",
+        "targetoverrides.ts",
+        "shims.d.ts",
+        "_locales/de/settings-jsdoc-strings.json",
+        "_locales/de/settings-strings.json",
+        "_locales/es/settings-jsdoc-strings.json",
+        "_locales/es/settings-strings.json",
+        "_locales/fr/settings-jsdoc-strings.json",
+        "_locales/fr/settings-strings.json"
+    ]
 }

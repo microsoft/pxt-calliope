@@ -1,0 +1,18 @@
+{
+  "settings.clear": "Elimina todos los ajustes que no sean del sistema.",
+  "settings.deviceSecrets": "Secretos compartidos por cualquier programa del dispositivo",
+  "settings.exists": "Comprueba si existe una configuración con nombre.",
+  "settings.list": "Devuelve una lista de ajustes que comienzan con un prefijo determinado.",
+  "settings.programSecrets": "Secretos del programa",
+  "settings.readBuffer": "Lee el nombre de configuración como un buffer. Devuelve la configuración no encontrada.",
+  "settings.readJSON": "Lee la configuración nombrada como un objeto JSON.",
+  "settings.readNumber": "Lee el nombre de configuración como un número.",
+  "settings.readNumberArray": "Lee el nombre de configuración como un número.",
+  "settings.readString": "Lee configuración con nombre como una cadena.",
+  "settings.remove": "Elimina la configuración nombrada.",
+  "settings.writeBuffer": "Define una configuración nombrada en un búfer determinado.",
+  "settings.writeJSON": "Define la configuración de un objeto JSON.",
+  "settings.writeNumber": "Define la configuración nombrada para un número determinado.",
+  "settings.writeNumberArray": "Define configuraciones con nombre para un array de números determinado.",
+  "settings.writeString": "Define configuraciones con nombre para una cadena determinada."
+}

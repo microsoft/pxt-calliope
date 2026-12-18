@@ -5,7 +5,13 @@
         "README.md",
         "flashlog.cpp",
         "shims.d.ts",
-        "enums.d.ts"
+        "enums.d.ts",
+        "_locales/de/flashlog-jsdoc-strings.json",
+        "_locales/de/flashlog-strings.json",
+        "_locales/es/flashlog-jsdoc-strings.json",
+        "_locales/es/flashlog-strings.json",
+        "_locales/fr/flashlog-jsdoc-strings.json",
+        "_locales/fr/flashlog-strings.json"
     ],
     "testFiles": [
         "test.ts"

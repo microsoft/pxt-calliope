@@ -1417,13 +1417,14 @@ declare namespace pins {
 
     /**
      * Configure the touch detection for the pins and logo.
-     * P0, P1, P2 use resistive touch by default.
+     * P0, P1, P2, P3 use resistive touch by default.
      * The logo uses capacitative touch by default.
      * @param name target to change the touch mode for
      * @param mode the touch mode to use
      */
     //% weight=60
     //% blockId=device_touch_set_type block="set %name to touch mode %mode"
+    //% blockHidden=true
     //% advanced=true
     //% group="Calliope mini V3"
     //% help=pins/touch-set-mode shim=pins::touchSetMode

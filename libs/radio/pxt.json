@@ -1,5 +1,19 @@
 {
     "additionalFilePath": "../../node_modules/pxt-common-packages/libs/radio",
+    "files": [
+        "README.md",
+        "shims.d.ts",
+        "enums.d.ts",
+        "radio.cpp",
+        "radio.ts",
+        "targetoverrides.ts",
+        "_locales/de/radio-jsdoc-strings.json",
+        "_locales/de/radio-strings.json",
+        "_locales/es/radio-jsdoc-strings.json",
+        "_locales/es/radio-strings.json",
+        "_locales/fr/radio-jsdoc-strings.json",
+        "_locales/fr/radio-strings.json"
+    ],
     "searchOnly": true,
     "yotta": {
         "config": {

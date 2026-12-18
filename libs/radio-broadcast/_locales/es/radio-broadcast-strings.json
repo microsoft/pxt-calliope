@@ -1,0 +1,9 @@
+{
+  "radio.onReceivedMessage|block": "por radio $msg recibida",
+  "radio.onReceivedMessage|param|msg|label": "mensaje",
+  "radio.sendMessage|block": "enviar radio $msg",
+  "radio.sendMessage|param|msg|label": "mensaje",
+  "radio|block": "radio",
+  "{id:category}Radio": "Radio",
+  "{id:group}Broadcast": "Transmisión"
+}

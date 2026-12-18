@@ -1,0 +1,20 @@
+{
+  "record": "Funktionen zum Betrieb des v2 Onboardmikrofons und des Lautsprechers.",
+  "record.audioDuration": "Länge des aufgenommenen Audioclips abrufen",
+  "record.audioIsPlaying": "Abrufen, ob die Wiedergabe aktiv ist",
+  "record.audioIsRecording": "Abrufen, ob das Mikrofon läuft",
+  "record.audioIsStopped": "Ermitteln, ob der Calliope mini aufzeichnet oder Audio wiedergibt",
+  "record.audioStatus": "Testen, was der Ton macht",
+  "record.erase": "Buffer leeren",
+  "record.play": "Wiedergabe des Audioclips der im Buffer gespeichert ist",
+  "record.playAudio": "Audioaufnahme abspielen",
+  "record.record": "Audioclip aufnehmen",
+  "record.setBothSamples": "Legt die Abtastrate für Eingabe und Ausgabe fest",
+  "record.setInputSampleRate": "Ändern der Abtastrate des Splitter-Kanals (Audioeingang)",
+  "record.setMicGain": "Ändern der Empfindlichkeit des Mikrofons. Dies ändert die Aufnahmequalität!",
+  "record.setMicrophoneGain": "Empfindlichkeit des Mikrofons einstellen",
+  "record.setOutputSampleRate": "Ändern der Abtastrate des Mixer-Kanals (Audio-Ausgabe)",
+  "record.setSampleRate": "Festlegen der Sample-Frequenz für Aufnahme, Wiedergabe oder beides (Standard)\n* @param hz die Sample-Frequenz, in Hz",
+  "record.startRecording": "Einen Audioclip für maximal 3 Sekunden aufnehmen",
+  "record.stop": "Aufnahme beenden"
+}

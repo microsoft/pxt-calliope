@@ -1,0 +1,11 @@
+{
+  "FlashLogTimeStampFormat.Days|block": "días",
+  "FlashLogTimeStampFormat.Hours|block": "horas",
+  "FlashLogTimeStampFormat.Milliseconds|block": "milisegundos",
+  "FlashLogTimeStampFormat.Minutes|block": "minutos",
+  "FlashLogTimeStampFormat.None|block": "ninguno",
+  "FlashLogTimeStampFormat.Seconds|block": "segundos",
+  "flashlog|block": "flashlog",
+  "{id:category}Flashlog": "Flashlog",
+  "{id:group}Calliope mini V3": "Calliope mini V3"
+}

@@ -8,7 +8,13 @@
         "bluetooth.ts",
         "bluetooth.cpp",
         "BLEHF2Service.h",
-        "BLEHF2Service.cpp"
+        "BLEHF2Service.cpp",
+        "_locales/de/bluetooth-jsdoc-strings.json",
+        "_locales/de/bluetooth-strings.json",
+        "_locales/es/bluetooth-jsdoc-strings.json",
+        "_locales/es/bluetooth-strings.json",
+        "_locales/fr/bluetooth-jsdoc-strings.json",
+        "_locales/fr/bluetooth-strings.json"
     ],
     "weight": 10,
     "searchOnly": true,

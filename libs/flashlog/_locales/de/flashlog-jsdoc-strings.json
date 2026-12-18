@@ -1,0 +1,15 @@
+{
+  "flashlog": "Strukturierte Daten in Flash speichern.",
+  "flashlog.beginRow": "Erstellt eine neue Zeile im Protokoll, die von logData() ausgefüllt werden kann",
+  "flashlog.clear": "Setzt alle Daten zurück, die im dauerhaften Speicher gespeichert sind.",
+  "flashlog.endRow": "Fülle eine Zeile im Log aus und schiebe sie in den dauerhaften Speicher.",
+  "flashlog.getNumberOfRows": "Anzahl der aktuell vom Datenlogger verwendeten Zeilen, beginnend bei fromRowIndex. Die Kopfzeile wird als erste Zeile behandelt",
+  "flashlog.getNumberOfRows|param|fromRowIndex": "Start mit 0-basiertem Index: Standardwert 0",
+  "flashlog.getRows": "Trenne alle Zeilen durch Zeilenumbrüche und jede Spalte durch ein Komma.\nBeginnend mit dem 0 basierten Index vonRowIndex & Zählung inklusiv bis nZeilen.\n\n\n@returns gibt einen String zurück, in dem Zeilenumbrüche Zeilen und Kommas Spalten kennzeichnen",
+  "flashlog.getRows|param|fromRowIndex": "Start mit 0-basiertem Index",
+  "flashlog.getRows|param|nRows": "zählt einschließlich fromRowIndex",
+  "flashlog.logData": "Die aktuelle Zeile wird mit dem angegebenen Schlüssel/Wert-Paar gefüllt.",
+  "flashlog.logString": "Fügen Sie die angegebene Zeile als Text in das Protokoll ein, wobei Schlüssel-Wert-Paare ignoriert werden.",
+  "flashlog.setSerialMirroring": "Definiert, ob die Datenprotokollierung auch über den seriellen Port gestreamt werden soll.\n* @param True aktivieren, um serial port streaming zu aktivieren, False zum deaktivieren.",
+  "flashlog.setTimeStamp": "Bestimmt das Format der Zeitstempeldaten, die hinzugefügt werden sollen (falls vorhanden).\nWenn angefragt, werden automatisch Zeitstempel zu jeder Datenzeile\nals Ganzzahlwert hinunter auf die angegebene Einheit abgerundet.\n* @param format Das Format des zu verwendenden Zeitstempels."
+}

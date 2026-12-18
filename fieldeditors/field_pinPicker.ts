@@ -7,6 +7,12 @@ const WARNING_ID = "pinpicker_warning";
 
 export class FieldPinPicker extends pxtblockly.FieldGridPicker {
     protected warningVisible: boolean;
+    private blocksInfo: pxtc.BlocksInfo;
+
+    constructor(text: string, options: any, validator?: Function) {
+        super(text, options, validator);
+        this.blocksInfo = options?.blocksInfo;
+    }
 
     override init() {
         super.init();
@@ -27,7 +33,22 @@ export class FieldPinPicker extends pxtblockly.FieldGridPicker {
 
     protected override doValueUpdate_(newValue: string): void {
         super.doValueUpdate_(newValue);
+        this.showHiddenPin();
         this.updateWarning();
+    }
+
+    // Pins with blockHidden (e.g. the v8 names P4, A1_RX or P18) are valid values but not among
+    // the dropdown's options. Blockly would keep the label of the option selected before (P0),
+    // so the block would name a different pin than the one it uses.
+    protected showHiddenPin() {
+        const value = this.value_;
+        if (!value || this.getOptions(true).some(option => option[1] === value)) {
+            return;
+        }
+        const symbol = this.blocksInfo?.apis.byQName[value];
+        if (symbol) {
+            (this as any).selectedOption = [symbol.attributes.block || symbol.name, value];
+        }
     }
 
     protected updateWarning() {

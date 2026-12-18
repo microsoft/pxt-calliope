@@ -1,0 +1,7 @@
+{
+  "bitmaps|block": "Bitmaps",
+  "helpers|block": "Helfer",
+  "{id:category}Bitmap": "Bitmap",
+  "{id:category}Bitmaps": "Bitmaps",
+  "{id:category}Helpers": "Helfer"
+}

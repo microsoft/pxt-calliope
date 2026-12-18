@@ -1,0 +1,23 @@
+{
+  "ColorHues": "Teintes de couleurs bien connues",
+  "Colors": "Couleurs communes",
+  "color": "Manipulation de couleur",
+  "color.ColorBuffer": "Un tampon de couleurs",
+  "color.ColorBuffer.write": "Écrit le contenu du tampon de couleur src à partir de dstOffset dans le tampon actuel",
+  "color.ColorBuffer.write|param|dstOffset": "@param src",
+  "color.ColorBufferLayout.ARGB": "Couleur 32bit RGB avec alpha",
+  "color.ColorBufferLayout.RGB": "Couleur 24bit RGB",
+  "color.createBuffer": "Convertis un tableau de couleurs en un tampon de couleur",
+  "color.fade": "Estomper la couleur par la luminosité",
+  "color.fade|param|brightness": "la quantité de luminosité à appliquer à la couleur, par exemple: 128",
+  "color.fade|param|color": "couleur à estomper",
+  "color.hsv": "Convertir une couleur TSV (teinte, saturation, valeur) en RVB",
+  "color.hsv|param|hue": "valeur du canal de teinte, entre 0 et 255. ex: 255",
+  "color.hsv|param|sat": "valeur du canal de saturation entre 0 et 255. par exemple: 255",
+  "color.hsv|param|val": "valeur du canal de luminosité entre 0 et 255. par exemple: 255",
+  "color.rgb": "Convertir les canaux rouge, vert et bleu en une couleur RGB",
+  "color.rgb|param|blue": "valeur du canal bleu entre 0 et 255. ex: 255",
+  "color.rgb|param|green": "valeur du canal vert entre 0 et 255. ex: 255",
+  "color.rgb|param|red": "valeur du canal rouge entre 0 et 255. ex: 255",
+  "color.wellKnown": "Obtenir la valeur RVB d'une couleur connue"
+}

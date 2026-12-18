@@ -187,6 +187,12 @@
                     "map": {
                         ".*": "microphone"
                     }
+                },
+                {
+                    "type": "blockId",
+                    "map": {
+                        "motor_on": "block_single_motor"
+                    }
                 }
             ]
         },
@@ -477,8 +483,7 @@
         "allowPackageExtensions": true,
         "addNewTypeScriptFile": true,
         "enabledFeatures": {
-            "blocksErrorList": {},
-            "aiErrorHelp": {}
+            "blocksErrorList": {}
         },
         "experiments": [
             "debugExtensionCode",

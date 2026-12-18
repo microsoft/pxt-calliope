@@ -7,6 +7,8 @@ import * as dialogs from "./dialogs";
 import * as flash from "./flash";
 import * as hostLink from "./hostLink";
 import * as patch from "./patch";
+import * as pairDialog from "./pairdialog";
+import * as appDownload from "./appdownload";
 
 pxt.editor.initExtensionsAsync = function (opts: pxt.editor.ExtensionOptions): Promise<pxt.editor.ExtensionResult> {
     pxt.debug('loading calliope mini target extensions...')
@@ -47,9 +49,29 @@ pxt.editor.initExtensionsAsync = function (opts: pxt.editor.ExtensionOptions): P
     if (opts.projectView)
         flash.setProjectView(opts.projectView);
 
+    allowErrorListTextSelection();
+
     res.mkPacketIOWrapper = flash.mkPacketIOWrapper;
+    pairDialog.install(res, opts.projectView); // download: skip "connect" step, X cancels
+    appDownload.install(res); // iOS app (?app=ios): download without the "Download ready" dialog
     hostLink.install(res); // embedded in Calliope Campus: show the host's connection
     res.blocklyPatch = patch.patchBlocks;
     res.showProgramTooLargeErrorAsync = dialogs.showProgramTooLargeErrorAsync;
     return Promise.resolve<pxt.editor.ExtensionResult>(res);
+}
+
+// Error list entries are buttons that jump to the error on click. The text is made
+// selectable in theme/style.less; this keeps a click that ends a text selection
+// (drag or double-click) from also jumping away and dropping the selection.
+function allowErrorListTextSelection() {
+    if (typeof document === "undefined") return;
+    document.addEventListener("click", (ev: MouseEvent) => {
+        const target = ev.target as Element;
+        if (!target?.closest?.(".errorList .errorListInner")) return;
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed && sel.toString().trim()) {
+            ev.stopPropagation();
+            ev.preventDefault();
+        }
+    }, true);
 }

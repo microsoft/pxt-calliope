@@ -1,0 +1,7 @@
+{
+  "settings.deviceSecrets|block": "secrets de l'appareil",
+  "settings.programSecrets|block": "secrets du programme",
+  "settings|block": "paramètres",
+  "{id:category}Config": "Config",
+  "{id:category}Settings": "Paramètres"
+}

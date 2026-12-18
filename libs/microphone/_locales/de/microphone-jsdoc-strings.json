@@ -1,0 +1,6 @@
+{
+  "input": "Ereignisse und Daten der Sensoren",
+  "input.onSound": "Registriert ein Ereignis, das ausgeführt wird, wenn ein Ton erkannt wird",
+  "input.setSoundThreshold": "Legt den Schwellenwert für ein Lautstärketyp fest.",
+  "input.soundLevel": "Liest die Lautstärke durch das Mikrofon von 0 (leise) bis 255 (laut)"
+}

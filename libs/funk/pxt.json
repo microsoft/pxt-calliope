@@ -7,5 +7,12 @@
     "dependencies": {
         "radio": "file:../radio"
     },
-    "files": []
+    "files": [
+        "_locales/de/funk-jsdoc-strings.json",
+        "_locales/de/funk-strings.json",
+        "_locales/es/funk-jsdoc-strings.json",
+        "_locales/es/funk-strings.json",
+        "_locales/fr/funk-jsdoc-strings.json",
+        "_locales/fr/funk-strings.json"
+    ]
 }

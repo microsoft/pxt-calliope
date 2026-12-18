@@ -1,0 +1,23 @@
+{
+  "ColorHues": "Bekannte Farbtöne",
+  "Colors": "Bekannte Farben",
+  "color": "Farbmanipulation",
+  "color.ColorBuffer": "Ein Farbpuffer",
+  "color.ColorBuffer.write": "Schreibt den Inhalt des src-Farbpuffers ab dem Start von dstOffset in den aktuellen Puffer",
+  "color.ColorBuffer.write|param|dstOffset": "@param src",
+  "color.ColorBufferLayout.ARGB": "32-Bit RGB-Farbe mit Alphakanal",
+  "color.ColorBufferLayout.RGB": "24-Bit RGB-Farbe",
+  "color.createBuffer": "Konvertiert ein Array von Farben in einen Farbpuffer",
+  "color.fade": "Dimme die Farbe durch die Helligkeit",
+  "color.fade|param|brightness": "die Helligkeit, die auf die Farbe angewandt werden soll, z. B. 128",
+  "color.fade|param|color": "zu überblendende Farbe",
+  "color.hsv": "Konvertiert eine HSV-Farbe (Farbton, Sättigung, Helligkeit) in RGB",
+  "color.hsv|param|hue": "Wert für den Farbtonkanal zwischen 0 und 255. Beispielsweise: 255",
+  "color.hsv|param|sat": "Wert für den Sättigungskanal zwischen 0 und 255. Beispielsweise: 255",
+  "color.hsv|param|val": "Wert des Werte-Kanals zwischen 0 und 255. Beispielsweise: 255",
+  "color.rgb": "Konvertiert Rot-, Grün- und Blau-Kanäle in eine RGB-Farbe",
+  "color.rgb|param|blue": "Blauwert zwischen 0 und 255, z.B. 255",
+  "color.rgb|param|green": "Grünwert zwischen 0 und 255, z.B. 255",
+  "color.rgb|param|red": "Rotwert zwischen 0 und 255, z.B. 255",
+  "color.wellKnown": "Gibt den RGB-Wert einer bekannten Farbe zurück"
+}

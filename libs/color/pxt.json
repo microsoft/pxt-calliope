@@ -1,4 +1,15 @@
 {
     "hidden": true,
-    "additionalFilePath": "../../node_modules/pxt-common-packages/libs/color"
+    "additionalFilePath": "../../node_modules/pxt-common-packages/libs/color",
+    "files": [
+        "colors.ts",
+        "colorbuffer.ts",
+        "README.md",
+        "_locales/de/color-jsdoc-strings.json",
+        "_locales/de/color-strings.json",
+        "_locales/es/color-jsdoc-strings.json",
+        "_locales/es/color-strings.json",
+        "_locales/fr/color-jsdoc-strings.json",
+        "_locales/fr/color-strings.json"
+    ]
 }

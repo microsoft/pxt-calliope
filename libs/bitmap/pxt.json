@@ -7,7 +7,13 @@
     "files": [
         "bitmap.cpp",
         "bitmap.ts",
-        "shims.d.ts"
+        "shims.d.ts",
+        "_locales/de/bitmap-jsdoc-strings.json",
+        "_locales/de/bitmap-strings.json",
+        "_locales/es/bitmap-jsdoc-strings.json",
+        "_locales/es/bitmap-strings.json",
+        "_locales/fr/bitmap-jsdoc-strings.json",
+        "_locales/fr/bitmap-strings.json"
     ],
     "public": true,
     "hidden": true,

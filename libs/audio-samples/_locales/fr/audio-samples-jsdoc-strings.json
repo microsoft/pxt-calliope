@@ -1,0 +1,6 @@
+{
+  "samples.disable": "Désactiver l'audio",
+  "samples.enable": "Activer l'audio",
+  "samples.playAsync": "Jouer un échantillon",
+  "samples.setSampleRate": "Définir le taux d'échantillonnage"
+}

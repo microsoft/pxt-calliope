@@ -8,7 +8,13 @@
     "files": [
         "samples.ts",
         "samples.cpp",
-        "shims.d.ts"
+        "shims.d.ts",
+        "_locales/de/audio-samples-jsdoc-strings.json",
+        "_locales/de/audio-samples-strings.json",
+        "_locales/es/audio-samples-jsdoc-strings.json",
+        "_locales/es/audio-samples-strings.json",
+        "_locales/fr/audio-samples-jsdoc-strings.json",
+        "_locales/fr/audio-samples-strings.json"
     ],
     "testFiles": [
         "test.ts"

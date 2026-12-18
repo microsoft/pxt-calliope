@@ -16,7 +16,11 @@ enum AnalogReadWritePin {
     P1 = AnalogPin.P1,
     //% blockIdentity="pins._analogReadWritePinShadow"
     P2 = AnalogPin.P2,
+    // P3 has no analog input on the Calliope mini 3 (nRF P1_03 has no SAADC channel,
+    // so analogRead returns -1002); it is kept so that existing programs still compile,
+    // but not offered in the dropdown (v8 did not offer it either)
     //% blockIdentity="pins._analogReadWritePinShadow"
+    //% blockHidden=true
     P3 = AnalogPin.P3,
     //% blockIdentity="pins._analogReadWritePinShadow"
     C4 = AnalogPin.C4,
@@ -34,6 +38,16 @@ enum AnalogReadWritePin {
     //% blockIdentity="pins._analogReadWritePinShadow"
     //% blockHidden=true
     P16 = AnalogPin.P16,
+    // v8 names, kept so that existing programs still compile; not offered in the dropdown
+    //% blockIdentity="pins._analogReadWritePinShadow"
+    //% block="A1 RX" blockHidden=true
+    A1_RX = AnalogPin.A1_RX,
+    //% blockIdentity="pins._analogReadWritePinShadow"
+    //% blockHidden=true
+    C18 = AnalogPin.C18,
+    //% blockIdentity="pins._analogReadWritePinShadow"
+    //% blockHidden=true
+    P18 = AnalogPin.P18,
 }
 
 //% noRefCounting fixedInstances
@@ -177,7 +191,7 @@ namespace pins {
      * Pin P4
      */
     //% fixedInstance whenUsed
-    export const P4: AnalogInPin = new MicrobitPin(DigitalPin.P4);
+    export const P4: PwmPin = new MicrobitPin(DigitalPin.P4);
     //% fixedInstance whenUsed
     export const C4: PwmPin = new MicrobitPin(DigitalPin.P4);
 
@@ -185,7 +199,7 @@ namespace pins {
      * Pin P5
      */
     //% fixedInstance whenUsed
-    export const P5: DigitalInOutPin = new MicrobitPin(DigitalPin.P5);
+    export const P5: PwmOnlyPin = new MicrobitPin(DigitalPin.P5);
     //% fixedInstance whenUsed
     export const C5: PwmOnlyPin = new MicrobitPin(DigitalPin.P5);
 
@@ -193,7 +207,7 @@ namespace pins {
      * Pin P6
      */
     //% fixedInstance whenUsed
-    export const P6: DigitalInOutPin = new MicrobitPin(DigitalPin.P6);
+    export const P6: PwmOnlyPin = new MicrobitPin(DigitalPin.P6);
     //% fixedInstance whenUsed
     export const C6: PwmOnlyPin = new MicrobitPin(DigitalPin.P6);
 
@@ -201,7 +215,7 @@ namespace pins {
      * Pin P7
      */
     //% fixedInstance whenUsed
-    export const P7: DigitalInOutPin = new MicrobitPin(DigitalPin.P7);
+    export const P7: PwmOnlyPin = new MicrobitPin(DigitalPin.P7);
     //% fixedInstance whenUsed
     export const C7: PwmOnlyPin = new MicrobitPin(DigitalPin.P7);
 
@@ -209,7 +223,7 @@ namespace pins {
      * Pin P8
      */
     //% fixedInstance whenUsed
-    export const P8: DigitalInOutPin = new MicrobitPin(DigitalPin.P8);
+    export const P8: PwmOnlyPin = new MicrobitPin(DigitalPin.P8);
     //% fixedInstance whenUsed
     export const C8: PwmOnlyPin = new MicrobitPin(DigitalPin.P8);
 
@@ -217,7 +231,7 @@ namespace pins {
      * Pin P9
      */
     //% fixedInstance whenUsed
-    export const P9: DigitalInOutPin = new MicrobitPin(DigitalPin.P9);
+    export const P9: PwmOnlyPin = new MicrobitPin(DigitalPin.P9);
     //% fixedInstance whenUsed
     export const C9: PwmOnlyPin = new MicrobitPin(DigitalPin.P9);
 
@@ -225,7 +239,7 @@ namespace pins {
      * Pin P10
      */
     //% fixedInstance whenUsed
-    export const P10: AnalogInPin = new MicrobitPin(DigitalPin.P10);
+    export const P10: PwmPin = new MicrobitPin(DigitalPin.P10);
     //% fixedInstance whenUsed
     export const C10: PwmPin = new MicrobitPin(DigitalPin.P10);
 
@@ -233,7 +247,7 @@ namespace pins {
      * Pin P11
      */
     //% fixedInstance whenUsed
-    export const P11: DigitalInOutPin = new MicrobitPin(DigitalPin.P11);
+    export const P11: PwmOnlyPin = new MicrobitPin(DigitalPin.P11);
     //% fixedInstance whenUsed
     export const C11: PwmOnlyPin = new MicrobitPin(DigitalPin.P11);
 
@@ -241,7 +255,7 @@ namespace pins {
      * Pin P12
      */
     //% fixedInstance whenUsed
-    export const P12: DigitalInOutPin = new MicrobitPin(DigitalPin.P12);
+    export const P12: PwmOnlyPin = new MicrobitPin(DigitalPin.P12);
     //% fixedInstance whenUsed
     export const C12: PwmOnlyPin = new MicrobitPin(DigitalPin.P12);
 
@@ -249,7 +263,7 @@ namespace pins {
      * Pin P13
      */
     //% fixedInstance whenUsed
-    export const P13: DigitalInOutPin = new MicrobitPin(DigitalPin.P13);
+    export const P13: PwmOnlyPin = new MicrobitPin(DigitalPin.P13);
     //% fixedInstance whenUsed
     export const C13: PwmOnlyPin = new MicrobitPin(DigitalPin.P13);
 
@@ -257,7 +271,7 @@ namespace pins {
      * Pin P14
      */
     //% fixedInstance whenUsed
-    export const P14: DigitalInOutPin = new MicrobitPin(DigitalPin.P14);
+    export const P14: PwmOnlyPin = new MicrobitPin(DigitalPin.P14);
     //% fixedInstance whenUsed
     export const C14: PwmOnlyPin = new MicrobitPin(DigitalPin.P14);
 
@@ -265,7 +279,7 @@ namespace pins {
      * Pin P15
      */
     //% fixedInstance whenUsed
-    export const P15: DigitalInOutPin = new MicrobitPin(DigitalPin.P15);
+    export const P15: PwmOnlyPin = new MicrobitPin(DigitalPin.P15);
     //% fixedInstance whenUsed
     export const C15: PwmOnlyPin = new MicrobitPin(DigitalPin.P15);
 
@@ -273,7 +287,7 @@ namespace pins {
      * Pin P16
      */
     //% fixedInstance whenUsed
-    export const P16: DigitalInOutPin = new MicrobitPin(DigitalPin.P16);
+    export const P16: PwmPin = new MicrobitPin(DigitalPin.P16);
     //% fixedInstance whenUsed
     export const C16: PwmPin = new MicrobitPin(DigitalPin.P16);
 
@@ -298,10 +312,14 @@ namespace pins {
      */
     //% fixedInstance whenUsed
     export const P19: DigitalInOutPin = new MicrobitPin(DigitalPin.P19);
+    //% fixedInstance whenUsed
+    export const C19: DigitalInOutPin = new MicrobitPin(DigitalPin.P19);
 
     /**
-     * Pin P19
+     * Pin P20
      */
     //% fixedInstance whenUsed
     export const P20: DigitalInOutPin = new MicrobitPin(DigitalPin.P20);
+    //% fixedInstance whenUsed
+    export const C20: DigitalInOutPin = new MicrobitPin(DigitalPin.P20);
 }

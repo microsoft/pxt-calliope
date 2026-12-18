@@ -1,0 +1,18 @@
+{
+  "devices": "Contrôler un téléphone avec le Calliope mini via Bluetooth.",
+  "devices.onGamepadButton": "Inscrire le code à exécuter quand le Calliope mini reçoit une commande de la manette de jeu associée.",
+  "devices.onGamepadButton|param|body": "code à exécuter quand le bouton est pressé",
+  "devices.onGamepadButton|param|name": "nom du bouton",
+  "devices.onNotified": "Inscrit le code à exécuter quand l'appareil envoie une notification à propos d'un événement en particulier.",
+  "devices.onNotified|param|body": "gestionnaire de code quand l'événement est déclenché",
+  "devices.onNotified|param|event": "description de l’événement",
+  "devices.onSignalStrengthChanged": "Inscrit le code à exécuter quand l'appareil envoie une notification à propos d'une modification de la force du signal.",
+  "devices.onSignalStrengthChanged|param|body": "Code exécuté quand la force du signal change.",
+  "devices.raiseAlertTo": "Envoie une commande ``alert`` au périphérique parent.",
+  "devices.raiseAlertTo|param|event": "description de l’événement",
+  "devices.signalStrength": "Renvoie la force du dernier signal donnée par le périphérique associé.",
+  "devices.tellCameraTo": "Envoie une commande ``camera`` au périphérique parent.",
+  "devices.tellCameraTo|param|event": "description de l’événement",
+  "devices.tellRemoteControlTo": "Envoie une commande ``remote control`` au périphérique parent.",
+  "devices.tellRemoteControlTo|param|event": "description de l’événement"
+}

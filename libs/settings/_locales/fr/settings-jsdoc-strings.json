@@ -1,0 +1,18 @@
+{
+  "settings.clear": "Supprimer tous les paramètres non système.",
+  "settings.deviceSecrets": "Secrets partagés par tout programme sur l'appareil",
+  "settings.exists": "Vérifier si un paramètre, défini par son nom, existe.",
+  "settings.list": "Retourne une liste de paramètres commençant par un préfixe donné.",
+  "settings.programSecrets": "Secrets du programme",
+  "settings.readBuffer": "Lire un paramètre nommé dans un buffer. Retourne indéfini lorsque le paramètre est introuvable.",
+  "settings.readJSON": "Lit le paramètre nommé sous forme d'objet JSON.",
+  "settings.readNumber": "Lire un paramètre nommé en tant que nombre.",
+  "settings.readNumberArray": "Lire un paramètre nommé en tant que nombre.",
+  "settings.readString": "Lire un paramètre nommé en tant que texte.",
+  "settings.remove": "Supprimer un paramètre nommé.",
+  "settings.writeBuffer": "Écrire le buffer en tant que paramètre nommé.",
+  "settings.writeJSON": "Définit le paramètre nommé sur l'objet JSON donné.",
+  "settings.writeNumber": "Écrire le nombre en tant que paramètre nommé.",
+  "settings.writeNumberArray": "Écrire le tableau de nombres en tant que paramètre nommé.",
+  "settings.writeString": "Écrire la chaîne de caractères en tant que paramètre nommé."
+}

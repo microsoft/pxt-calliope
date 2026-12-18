@@ -15,7 +15,7 @@
 @primaryColor: @purple;
 
 @teal: #2C7485;
-@blue: #3454D1;
+@blue: #54C9C9; // Calliope teal for the Version History header (pxt-microbit: #3454D1)
 @red: #E41B21;
 @pink: #F46197;
 @yellow: #FDE74C;
@@ -37,7 +37,7 @@
 --------------------*/
 
 @mainMenuInvertedBackground: @blue;
-@mainMenuTutorialBackground: @purple;
+@mainMenuTutorialBackground: #4DBBBB; // Calliope teal for the Start Tutorial button (pxt-microbit: @purple)
 
 @mainMenuBlocksJsToggleColor: @primaryColor;
 
